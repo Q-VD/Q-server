@@ -15,7 +15,7 @@ def join():
 # ADMIN / HOST ROUTES
 # ==========================================
 
-@partygame_bp.route("/dashboard")
+@partygame_bp.route("/partygame/dashboard")
 def dashboard():
     return render_template(
         "applications/partygame/dashboard.html",
