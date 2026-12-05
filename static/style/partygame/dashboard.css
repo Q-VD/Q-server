@@ -1,0 +1,416 @@
+
+/* =========================================
+   PARTYGAME - DASHBOARD
+========================================= */
+
+.dashboard-container {
+    width: min(1150px, 100%);
+    margin: 0 auto;
+    padding: 55px 35px;
+    animation: dashboard-appear 0.6s ease both;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-top: 10px;
+}
+
+.welcome-section h1 span {
+    background: linear-gradient(
+        90deg,
+        var(--primary-light),
+        var(--secondary)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.welcome-section > p {
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.account-section {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    gap: 5px;
+}
+
+.account-name {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.account-role {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.account-avatar {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #3926a5
+    );
+
+    font-size: 20px;
+    font-weight: 800;
+
+    box-shadow: 0 0 20px rgba(121, 101, 255, 0.25);
+}
+
+/* STATISTICS */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 50px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    padding: 23px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(161, 139, 255, 0.45);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    font-size: 24px;
+}
+
+.stat-icon.purple {
+    color: #B5A5FF;
+    background: rgba(121, 101, 255, 0.15);
+}
+
+.stat-icon.cyan {
+    color: #50DEFF;
+    background: rgba(0, 217, 255, 0.12);
+}
+
+.stat-icon.pink {
+    color: #FF91D5;
+    background: rgba(255, 105, 190, 0.12);
+}
+
+.stat-card p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    margin-top: 5px;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+/* SECTIONS */
+
+.dashboard-section {
+    margin-bottom: 45px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin-top: 6px;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* ACTION CARDS */
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.action-card {
+    min-height: 120px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 22px;
+
+    color: var(--text);
+    text-decoration: none;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition: 0.25s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-4px);
+    background: var(--surface-hover);
+    border-color: var(--primary-light);
+}
+
+.action-card.create-session {
+    background: linear-gradient(
+        115deg,
+        rgba(105, 83, 237, 0.35),
+        rgba(0, 160, 220, 0.12)
+    );
+
+    border-color: rgba(121, 101, 255, 0.4);
+}
+
+.action-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+    background: rgba(121, 101, 255, 0.16);
+
+    font-size: 24px;
+}
+
+.action-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.action-card p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.action-arrow {
+    margin-left: auto;
+    color: var(--primary-light);
+    font-size: 22px;
+    transition: transform 0.25s ease;
+}
+
+.action-card:hover .action-arrow {
+    transform: translateX(5px);
+}
+
+/* SESSIONS */
+
+.sessions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.session-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.session-information h3 {
+    font-size: 14px;
+}
+
+.session-information p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.session-players {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.session-button {
+    padding: 9px 14px;
+
+    color: white;
+    background: rgba(121, 101, 255, 0.18);
+
+    border: 1px solid rgba(121, 101, 255, 0.3);
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.session-button:hover {
+    background: var(--primary);
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+.empty-icon {
+    margin-bottom: 15px;
+    color: var(--primary-light);
+    font-size: 35px;
+}
+
+.empty-state h3 {
+    font-size: 16px;
+}
+
+.empty-state p {
+    max-width: 380px;
+    margin: 10px auto 0;
+
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.dashboard-footer a {
+    color: var(--primary-light);
+    text-decoration: none;
+}
+
+.dashboard-footer a:hover {
+    color: var(--secondary);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .dashboard-container {
+        padding: 35px 20px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .account-section {
+        align-self: flex-end;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .session-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .session-button {
+        margin-left: auto;
+    }
+}
+
+@keyframes dashboard-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

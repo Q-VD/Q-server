@@ -15,6 +15,14 @@ def join():
 # ADMIN / HOST ROUTES
 # ==========================================
 
-@partygame_bp.route("/partygame/dashboard")
+@partygame_bp.route("/dashboard")
 def dashboard():
-    return render_template("applications/partygame/dashboard.html")
+    return render_template(
+        "applications/partygame/dashboard.html",
+        username="Administrator",
+        role="superadmin",
+        active_players=0,
+        active_sessions=0,
+        available_games=0,
+        sessions=[]
+    )
