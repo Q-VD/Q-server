@@ -13,6 +13,18 @@
     --sidebar-hover: #0a2742;
 }
 
+/* =========================
+   Logo
+   ========================= */
+
+#logo {
+    width: 100px;
+    height: auto;
+    border-radius: 12px;
+    flex-shrink: 0;
+    align-self: center;
+}
+
 .side-header {
     position: fixed;
     top: 0;
