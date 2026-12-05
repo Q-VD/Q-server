@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/png" href="templates/imgs/ME.png"/>
+
+        <title>PartyGame</title>
+
+        <link rel="stylesheet" href="templates/style/partygame.css">
+        
+        <script src="templates/js/side-header.js"></script>
+    </head>
+    <body data-title="PartyGame" data-page="partygame">
+        <div id="side-header-placeholder"></div>
+
+        <p>Welcome to PartyGame!</p>
+        <p>Login with your admin account to create or start a game.</p>
+
+        <h1>Login</h1>
+        <form id="login-form" action="/partygame/login" method="POST">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br><br>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required><br><br>
+
+            <input type="submit" value="Login">
+        </form>
+    </body>
+</html>
