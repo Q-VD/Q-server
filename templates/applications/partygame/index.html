@@ -8,25 +8,80 @@
 
         <title>PartyGame</title>
 
-        <link rel="stylesheet" href="templates/style/partygame.css">
+        <link rel="stylesheet" href="templates/style/partygame/login.css">
+        <link rel="stylesheet" href="templates/style/partygame/partygame.css">
         
         <script src="templates/js/side-header.js"></script>
     </head>
     <body data-title="PartyGame - Login" data-page="partygame login">
         <div id="side-header-placeholder"></div>
 
-        <p>Welcome to PartyGame!</p>
-        <p>Login with your admin account to create or start a game.</p>
+        <main class="page-container">
+            <section class="login-container">
 
-        <h1>Login</h1>
-        <form id="login-form" action="/partygame/login" method="POST">
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" required><br><br>
+                <div class="brand-icon">
+                    <span>PG</span>
+                </div>
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required><br><br>
+                <div class="page-intro">
+                    <span class="eyebrow">WELCOME BACK</span>
 
-            <input type="submit" value="Login">
-        </form>
+                    <h1>Party<span>Game</span></h1>
+
+                    <p>
+                        Ready to play?
+                        Sign in to manage your games and sessions.
+                    </p>
+                </div>
+
+                <div class="login-card">
+
+                    <div class="card-heading">
+                        <h2>Admin Login</h2>
+                        <p>Sign in with your administrator or host account.</p>
+                    </div>
+
+                    <form id="login-form"
+                        action="/partygame/login"
+                        method="POST">
+
+                        <div class="form-group">
+                            <label for="username">Username</label>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            <span>Login</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+                    </form>
+                </div>
+
+                <p class="login-footer">
+                    Authorized personnel only.
+                </p>
+            </section>
+        </main>
     </body>
 </html>

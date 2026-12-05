@@ -1,0 +1,175 @@
+
+/* =========================================
+   PARTYGAME - JOIN PAGE
+========================================= */
+
+.join-container {
+    width: 100%;
+    max-width: 490px;
+
+    animation: join-appear 0.7s ease both;
+}
+
+.join-container .join-card {
+    margin-bottom: 0;
+}
+
+.join-container .card-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 12px;
+
+    background: rgba(121, 101, 255, 0.15);
+
+    color: var(--primary-light);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.join-container .form-group input {
+    text-align: center;
+
+    font-size: 21px;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.join-container .form-group input::placeholder {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.join-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin: 25px 0;
+
+    color: #747d9e;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.join-divider::before,
+.join-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+
+    background: var(--border);
+}
+
+/* QR SCANNER */
+
+.qr-scanner-container {
+    padding: 22px;
+
+    text-align: center;
+
+    background: rgba(5, 8, 24, 0.45);
+
+    border: 1px dashed rgba(161, 139, 255, 0.3);
+    border-radius: 13px;
+}
+
+.qr-scanner-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+}
+
+.qr-frame {
+    position: relative;
+
+    width: 145px;
+    height: 145px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-center-icon {
+    color: var(--primary-light);
+    font-size: 65px;
+    font-weight: 300;
+
+    opacity: 0.7;
+}
+
+.qr-corner {
+    position: absolute;
+
+    width: 28px;
+    height: 28px;
+
+    border-color: var(--secondary);
+    border-style: solid;
+}
+
+.qr-corner.top-left {
+    top: 0;
+    left: 0;
+
+    border-width: 3px 0 0 3px;
+}
+
+.qr-corner.top-right {
+    top: 0;
+    right: 0;
+
+    border-width: 3px 3px 0 0;
+}
+
+.qr-corner.bottom-left {
+    bottom: 0;
+    left: 0;
+
+    border-width: 0 0 3px 3px;
+}
+
+.qr-corner.bottom-right {
+    bottom: 0;
+    right: 0;
+
+    border-width: 0 3px 3px 0;
+}
+
+.scanner-status {
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.join-footer {
+    margin-top: 28px;
+}
+
+@keyframes join-appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

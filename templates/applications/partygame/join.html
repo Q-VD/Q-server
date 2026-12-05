@@ -8,20 +8,108 @@
 
         <title>PartyGame - Join</title>
 
-        <link rel="stylesheet" href="templates/style/partygame.css">
+        <link rel="stylesheet" href="templates/style/partygame/partygame.css">
+        <link rel="stylesheet" href="templates/style/partygame/join.css">
+
     </head>
     <body data-title="PartyGame - Join" data-page="partygame join">
-        <!-- Join by filling in a game code or scan a QR code -->
+        
+        <main class="page-container">
+            <section class="join-container">
 
-        <h2>Join with a Game Code</h2>
-        <form id="join-form" action="/partygame/join" method="POST">
-            <label for="game-code">Game Code:</label>
-            <input type="text" id="game-code" name="game-code" required><br><br>
+                <div class="brand-icon">
+                    <span>PG</span>
+                </div>
 
-            <input type="submit" value="Join Game">
-        </form>
+                <div class="page-intro">
+                    <span class="eyebrow">LET'S PLAY</span>
 
-        <h2>Join by Scanning a QR Code</h2>
-        <p>Click here to scan a QR code</p>
+                    <h1>Join a <span>Game</span></h1>
+
+                    <p>
+                        Ready to join the fun?
+                        Enter a game code or scan a QR code to get started.
+                    </p>
+                </div>
+
+                <!-- Join using a game code -->
+                <section class="join-card">
+                    <div class="card-icon">#</div>
+
+                    <div class="card-heading">
+                        <h2>Join with a Game Code</h2>
+                        <p>Enter the code provided by your host.</p>
+                    </div>
+
+                    <form id="join-form"
+                        action="/partygame/join"
+                        method="POST">
+
+                        <div class="form-group">
+                            <label for="game-code">Game Code</label>
+
+                            <input
+                                type="text"
+                                id="game-code"
+                                name="game-code"
+                                placeholder="e.g. ABC123"
+                                maxlength="12"
+                                autocomplete="off"
+                                autocapitalize="characters"
+                                spellcheck="false"
+                                required
+                            >
+
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            <span>Join Game</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+                    </form>
+                </section>
+
+                <div class="join-divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- Join using a QR code -->
+                <section class="join-card qr-card">
+                    <div class="card-icon">⌗</div>
+
+                    <div class="card-heading">
+                        <h2>Scan a QR Code</h2>
+                        <p>
+                            Use your device's camera to scan
+                            the QR code displayed by your host.
+                        </p>
+                    </div>
+
+                    <div class="qr-scanner-container">
+
+                        <div class="qr-scanner-placeholder">
+                            <div class="qr-frame">
+                                <span class="qr-corner top-left"></span>
+                                <span class="qr-corner top-right"></span>
+                                <span class="qr-corner bottom-left"></span>
+                                <span class="qr-corner bottom-right"></span>
+
+                                <div class="qr-center-icon">⌗</div>
+                            </div>
+                        </div>
+
+                        <p class="scanner-status">
+                            QR scanner will be available here.
+                        </p>
+                    </div>
+
+                    <!-- QR scanner controls can be added here -->
+                </section>
+
+                <p class="join-footer">
+                    Powered by PartyGame
+                </p>
+            </section>
+        </main>
     </body>
 </html>

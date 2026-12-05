@@ -1,0 +1,374 @@
+
+/* =========================================
+   PARTYGAME - GLOBAL STYLES
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --background: #090b18;
+    --background-secondary: #11152a;
+
+    --surface: rgba(24, 29, 55, 0.78);
+    --surface-hover: rgba(37, 44, 78, 0.9);
+
+    --primary: #7965ff;
+    --primary-light: #a18bff;
+    --secondary: #00d9ff;
+
+    --text: #f5f6ff;
+    --text-muted: #929ab9;
+
+    --border: rgba(153, 165, 255, 0.16);
+
+    --radius: 18px;
+    --transition: 0.25s ease;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(91, 65, 220, 0.20),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(0, 170, 220, 0.13),
+            transparent 40%
+        ),
+        var(--background);
+
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* BACKGROUND EFFECTS */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* PAGE LAYOUT */
+
+.page-container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px 20px;
+}
+
+/* BRAND */
+
+.brand-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #4935c9
+    );
+
+    box-shadow:
+        0 0 25px rgba(121, 101, 255, 0.4),
+        inset 0 1px 1px rgba(255,255,255,0.3);
+}
+
+.brand-icon span {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: white;
+}
+
+/* PAGE INTRO */
+
+.page-intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--secondary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.page-intro h1 {
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.page-intro h1 span {
+    background: linear-gradient(
+        90deg,
+        var(--primary-light),
+        var(--secondary)
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.page-intro p {
+    max-width: 430px;
+
+    margin: 12px auto 0;
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CARDS */
+
+.login-card,
+.join-card {
+    width: 100%;
+
+    padding: 30px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.card-heading {
+    margin-bottom: 25px;
+}
+
+.card-heading h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.card-heading p {
+    margin-top: 7px;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #dce0ff;
+}
+
+.form-group input {
+    width: 100%;
+    height: 51px;
+
+    padding: 0 15px;
+
+    color: var(--text);
+
+    background: rgba(5, 8, 24, 0.65);
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.form-group input::placeholder {
+    color: #69718f;
+}
+
+.form-group input:hover {
+    border-color: rgba(161, 139, 255, 0.4);
+}
+
+.form-group input:focus {
+    border-color: var(--primary-light);
+
+    box-shadow:
+        0 0 0 3px rgba(121, 101, 255, 0.14);
+}
+
+/* BUTTONS */
+
+.primary-button {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 20px;
+
+    color: white;
+
+    background: linear-gradient(
+        100deg,
+        #6953ed,
+        #8764ff
+    );
+
+    border: none;
+    border-radius: 11px;
+
+    font-weight: 700;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+    box-shadow:
+        0 8px 25px rgba(105, 83, 237, 0.25);
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(105, 83, 237, 0.4);
+}
+
+.primary-button:active {
+    transform: translateY(0);
+}
+
+.primary-button:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+.button-arrow {
+    font-size: 19px;
+    transition: transform var(--transition);
+}
+
+.primary-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+/* FOOTERS */
+
+.login-footer,
+.join-footer {
+    margin-top: 25px;
+
+    text-align: center;
+
+    color: #68718f;
+
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .page-container {
+        padding: 35px 16px;
+    }
+
+    .login-card,
+    .join-card {
+        padding: 23px 20px;
+    }
+
+    .page-intro {
+        margin-bottom: 28px;
+    }
+
+    .page-intro h1 {
+        font-size: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

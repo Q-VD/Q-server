@@ -1,0 +1,39 @@
+
+/* =========================================
+   PARTYGAME - LOGIN PAGE
+========================================= */
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+
+    animation: login-appear 0.7s ease both;
+}
+
+.login-container .login-card {
+    position: relative;
+}
+
+.login-container .card-heading {
+    text-align: center;
+}
+
+.login-container .form-group {
+    text-align: left;
+}
+
+.login-footer {
+    text-transform: uppercase;
+}
+
+@keyframes login-appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
