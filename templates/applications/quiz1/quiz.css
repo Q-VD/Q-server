@@ -1,0 +1,162 @@
+
+/* =====================================
+   GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #070b18;
+    color: #eaf6ff;
+    overflow-x: hidden;
+}
+
+/* Futuristic background */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #102c55 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, #251052 0%, transparent 40%);
+    z-index: -1;
+}
+
+/* =====================================
+   QUIZ CONTAINER
+===================================== */
+
+body > * {
+    position: relative;
+}
+
+body {
+    padding: 20px;
+}
+
+body:has(#question) {
+    display: flex;
+}
+
+#question,
+#question-number,
+#answer,
+#score {
+    width: 100%;
+}
+
+body:has(#question)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 195, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 195, 255, 0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =====================================
+   QUIZ CARD
+===================================== */
+
+body:has(#question) {
+    flex-direction: column;
+}
+
+/* =====================================
+   QUESTION
+===================================== */
+
+#question {
+    max-width: 700px;
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(0, 195, 255, 0.5);
+}
+
+/* =====================================
+   QUESTION NUMBER
+===================================== */
+
+body > p {
+    color: #8ca9c8;
+}
+
+#question-number {
+    color: #00d9ff;
+    font-weight: bold;
+}
+
+/* =====================================
+   ANSWERS
+===================================== */
+
+#answer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 550px;
+    margin: 30px auto;
+}
+
+#answer button {
+    padding: 17px 22px;
+    border: 1px solid rgba(0, 217, 255, 0.4);
+    border-radius: 10px;
+    background: rgba(15, 30, 55, 0.85);
+    color: #eaf6ff;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.25s ease;
+}
+
+#answer button:hover {
+    background: rgba(0, 195, 255, 0.15);
+    border-color: #00d9ff;
+    transform: translateX(6px);
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.25);
+}
+
+/* =====================================
+   SCORE
+===================================== */
+
+#score {
+    max-width: 550px;
+    margin: 20px auto;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00e5ff;
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+    #question {
+        font-size: 1.5rem;
+    }
+
+    #answer button {
+        font-size: 0.9rem;
+    }
+}
