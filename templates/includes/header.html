@@ -1,8 +1,8 @@
-<link rel="stylesheet" href="templates/style/header.css"/>
+<link rel="stylesheet" href={{ url_for('static', filename='style/header.css') }}/>
 <header class="site-header">
 
     <a href="/" class="logo-link">
-        <img id="logo" src="templates/imgs/ME.png" alt="Logo">
+        <img id="logo" src={{ url_for('static', filename='imgs/ME.png') }} alt="Logo">
     </a>
 
     <div class="header-content">
