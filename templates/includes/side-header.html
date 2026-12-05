@@ -1,8 +1,8 @@
-<link rel="stylesheet" href={{ url_for('static', filename='style/side-header.css') }}/>
+<link rel="stylesheet" href="{{ url_for('static', filename='style/side-header.css') }}"/>
 <aside class="side-header">
     <div class="sidebar-heading">
-        <a href="http://79.76.119.48:5000/dashboard" class="logo-link">
-            <img id="logo" src={{ url_for('static', filename='imgs/ME.png') }} alt="Logo">
+        <a href="{{ url_for('main.dashboard') }}" class="logo-link">
+            <img id="logo" src="{{ url_for('static', filename='imgs/ME.png') }}" alt="Logo">
         </a>
         <h1>Q-Server</h1>
         <h2 id="page-title">[TITEL]</h2>
