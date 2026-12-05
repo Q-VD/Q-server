@@ -29,7 +29,7 @@ from routes.work_routes import work_bp
 from routes.application_routes import application_bp
 from routes.finance_routes import finance_bp
 from routes.hobby_routes import hobby_bp
-
+from routes.partygame_routes import partygame_bp
 
 # ==========================================
 # ROUTES REGISTREREN
@@ -43,6 +43,7 @@ app.register_blueprint(work_bp)
 app.register_blueprint(application_bp)
 app.register_blueprint(finance_bp)
 app.register_blueprint(hobby_bp)
+app.register_blueprint(partygame_bp)
 
 # ==========================================
 # APP RUNNEN

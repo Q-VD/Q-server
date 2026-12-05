@@ -4,14 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="icon" type="image/png" href="templates/imgs/ME.png"/>
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}"/>
 
         <title>Login</title>
 
-        <link rel="stylesheet" href="templates/style/main.css"/>
-        <link rel="stylesheet" href="templates/style/login.css"/>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/main.css') }}"/>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/login.css') }}"/>
 
-        <script src="templates/js/header.js"></script>
+        <script src="{{ url_for('static', filename='js/header.js') }}"></script>
     </head>
 
     <body data-title="Login">

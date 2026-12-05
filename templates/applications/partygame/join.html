@@ -4,12 +4,12 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="icon" type="image/png" href="templates/imgs/ME.png"/>
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}"/>
 
         <title>PartyGame - Join</title>
 
-        <link rel="stylesheet" href="templates/style/partygame/partygame.css">
-        <link rel="stylesheet" href="templates/style/partygame/join.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/partygame.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/join.css') }}">
 
     </head>
     <body data-title="PartyGame - Join" data-page="partygame join">

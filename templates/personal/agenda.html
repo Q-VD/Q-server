@@ -5,13 +5,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="icon" type="image/png" href="templates/imgs/ME.png"/>
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}"/>
 
         <title>Agenda</title>
 
-        <link rel="stylesheet" href="templates/style/main.css"/>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/main.css') }}"/>
 
-        <script src="templates/js/side-header.js"></script>
+        <script src="{{ url_for('static', filename='js/side-header.js') }}"></script>
     </head>
 
     <body data-title="Agenda" data-page="agenda">

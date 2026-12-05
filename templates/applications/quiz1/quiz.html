@@ -4,13 +4,13 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="icon" type="image/png" href="templates/imgs/ME.png"/>
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}"/>
 
         <title>Quiz</title>
 
-        <link rel="stylesheet" href="templates/style/quiz.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/quiz/quiz.css') }}">
         
-        <script src="templates/js/side-header.js"></script>
+        <script src="{{ url_for('static', filename='js/side-header.js') }}"></script>
     </head>
     <body data-title="Quiz" data-page="quiz">
         <div id="side-header-placeholder"></div>
@@ -20,6 +20,6 @@
         <div id="answer"></div>
         <p id="score"></p>
 
-        <script src="templates/js/quiz.js"></script>
+        <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
     </body>
 </html>
