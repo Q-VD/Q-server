@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/png" href="templates/imgs/ME.png"/>
+
+        <title>PartyGame - Join</title>
+
+        <link rel="stylesheet" href="templates/style/partygame.css">
+    </head>
+    <body data-title="PartyGame - Join" data-page="partygame join">
+        <!-- Join by filling in a game code or scan a QR code -->
+
+        <h2>Join with a Game Code</h2>
+        <form id="join-form" action="/partygame/join" method="POST">
+            <label for="game-code">Game Code:</label>
+            <input type="text" id="game-code" name="game-code" required><br><br>
+
+            <input type="submit" value="Join Game">
+        </form>
+
+        <h2>Join by Scanning a QR Code</h2>
+        <p>Click here to scan a QR code</p>
+    </body>
+</html>
