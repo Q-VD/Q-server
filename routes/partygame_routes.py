@@ -26,3 +26,48 @@ def dashboard():
         available_games=0,
         sessions=[]
     )
+    
+@partygame_bp.route("/partygame/create_session")
+def create_session():
+    return render_template(
+        "applications/partygame/create_session.html",
+        username="Administrator",
+        role="superadmin"
+    )
+
+@partygame_bp.route("/partygame/session_detail")
+def session_detail():
+    return render_template(
+        "applications/partygame/session_detail.html",
+        username="Administrator",
+        role="superadmin"
+    )
+
+@partygame_bp.route("/partygame/manage_games")
+def manage_games():
+    return render_template(
+        "applications/partygame/manage_games.html",
+        username="Administrator",
+        role="superadmin"
+    )
+
+@partygame_bp.route("/partygame/manage_users")
+def manage_users():
+    return render_template(
+        "applications/partygame/manage_users.html",
+        username="Administrator",
+        role="superadmin"
+    )
+    
+@partygame_bp.route("/partygame/settings")
+def settings():
+    return render_template(
+        "applications/partygame/settings.html",
+        username="Administrator",
+        role="superadmin"
+    )
+
+@partygame_bp.route("/partygame/logout")
+def logout():
+    # back to login page ( templates/applications/partygame/index.html )
+    return render_template("applications/partygame/index.html")

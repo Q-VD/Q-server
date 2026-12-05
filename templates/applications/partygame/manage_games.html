@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}"/>
+
+        <title>PartyGame - Manage Users</title>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/partygame.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/manage_users.css') }}">
+        
+        <script src="{{ url_for('static', filename='js/side-header.js') }}"></script>
+    </head>
+    <body data-title="PartyGame - Manage Users" data-page="partygame manage users">
+        <div id="side-header-placeholder"></div>
+
+        <main class="manage-users-container">
+            <header class="manage-users-header">
+                <h1>Manage Users</h1>
+                <p>View and manage the users of your PartyGame application.</p>
+            </header>
+
+            <section class="users-list">
+                <!-- Add your user management table or content here -->
+            </section>
+        </main>
+    </body>
+</html>

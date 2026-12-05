@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}">
+
+        <title>PartyGame Session Detail</title>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='partygame/css/partygame.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='partygame/css/session_detail.css') }}">
+    </head>
+    <body data-title="PartyGame - Session Detail" data-page="partygame session detail">
+
+        <div id="side-header-placeholder"></div>
+
+        <main class="session-detail-container">
+
+            <header class="session-detail-header">
+                <h1>Session Details</h1>
+                <p>Manage the details of your game session.</p>
+            </header>
+
+            <section class="session-info">
+                <h2>Session Information</h2>
+                <p><strong>Session ID:</strong> {{ session_id }}</p>
+                <p><strong>Game Name:</strong> {{ game_name }}</p>
+                <p><strong>Status:</strong> {{ status }}</p>
+            </section>
+
+            <section class="player-list">
+                <h2>Players in Session</h2>
+                <ul>
+                    {% for player in players %}
+                        <li>{{ player.username }} - {{ player.status }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+        </main>
+
+    </body>
+</html>
