@@ -2,11 +2,18 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/png" href="templates/imgs/ME.png"/>
+
         <title>Quiz</title>
+
         <link rel="stylesheet" href="templates/style/quiz.css">
+        
+        <script src="templates/js/side-header.js"></script>
     </head>
-    <body>
-        <h1 id="question"></h1>
+    <body data-title="Quiz" data-page="quiz">
+        <div id="side-header-placeholder"></div>
         <p>Question number: <span id="question-number">1</span> of the 40</p>
         <div id="answer"></div>
         <p id="score"></p>

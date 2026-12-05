@@ -1,4 +1,6 @@
+
 document.addEventListener("DOMContentLoaded", async () => {
+
     const placeholder = document.getElementById("side-header-placeholder");
 
     if (!placeholder) {
@@ -6,7 +8,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     try {
-        const response = await fetch("templates/includes/side-header.html");
+        // ==========================================
+        // SIDEBAR LADEN
+        // ==========================================
+
+        const response = await fetch("/templates/includes/side-header.html");
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
@@ -16,9 +22,27 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         document.body.classList.add("has-side-header");
 
+
+        // ==========================================
+        // PAGINATITEL INSTELLEN
+        // ==========================================
+
+        const title = document.body.dataset.title;
+        const titleElement = document.getElementById("page-title");
+
+        if (title && titleElement) {
+            titleElement.textContent = title;
+        }
+
+
+        // ==========================================
+        // ACTIEVE NAVIGATIELINK INSTELLEN
+        // ==========================================
+
         const currentPath = window.location.pathname;
 
-        document.querySelectorAll(".side-header").forEach(link => {
+        document.querySelectorAll(".sidebar-link").forEach(link => {
+
             const linkPath = new URL(
                 link.href,
                 window.location.origin
@@ -28,9 +52,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 link.classList.add("active");
                 link.setAttribute("aria-current", "page");
             }
+
         });
 
     } catch (error) {
-        console.error("side-header laden mislukt:", error);
+        console.error("Side-header laden mislukt:", error);
     }
+
 });

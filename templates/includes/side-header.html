@@ -1,8 +1,11 @@
 <link rel="stylesheet" href="templates/style/side-header.css"/>
 <aside class="side-header">
     <div class="sidebar-heading">
-        <h2>Flask</h2>
-        <p>Mijn applicaties</p>
+        <a href="http://79.76.119.48:5000/dashboard" class="logo-link">
+            <img id="logo" src="templates/imgs/ME.png" alt="Logo">
+        </a>
+        <h1>Q-Server</h1>
+        <h2 id="page-title">[TITEL]</h2>
     </div>
 
     <nav class="sidebar-nav">
@@ -23,7 +26,9 @@
     </nav>
 
     <div class="sidebar-footer">
+        <a class="nav-button login-button" href="/login">Logout</a>
+
         <span class="status-dot"></span>
-        Flask-server
+        Q-Server
     </div>
 </aside>
