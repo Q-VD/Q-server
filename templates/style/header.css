@@ -1,0 +1,137 @@
+/* =========================
+   Algemene header
+   ========================= */
+
+.site-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    background-color: var(--navy);
+    border-radius: 12px;
+}
+
+
+/* =========================
+   Logo
+   ========================= */
+
+#logo {
+    width: 100px;
+    height: auto;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   Container titel + navigatie
+   ========================= */
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+
+/* =========================
+   Titel
+   ========================= */
+
+#page-title {
+    margin: 0 0 15px 0;
+    font-size: 2rem;
+    color: var(--white);
+}
+
+
+/* =========================
+   Navigatie
+   ========================= */
+
+.top-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   Login button
+   ========================= */
+.login-button {
+    margin-left: auto;
+}
+
+
+/* =========================
+   Navigatieknoppen
+   ========================= */
+
+.nav-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: var(--blue);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   Hover navigatie
+   ========================= */
+
+.nav-button:hover {
+    background-color: var(--light-blue);
+    color: var(--navy);
+}
+
+
+/* =========================
+   Mobiele schermen
+   ========================= */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+
+
+    #logo {
+        width: 120px;
+    }
+
+
+    .header-content {
+        width: 100%;
+        text-align: center;
+    }
+
+
+    #page-title {
+        font-size: 1.7rem;
+    }
+
+
+    .top-nav {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+
+
+    .nav-button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+}

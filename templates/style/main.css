@@ -1,0 +1,134 @@
+/* =========================
+   Cocktailbar kleuren
+   ========================= */
+
+:root {
+    --navy: #06182b;
+    --dark-blue: #0a2742;
+    --blue: #00bfff;
+    --light-blue: #62e6ff;
+    --white: #ffffff;
+    --text: #e8f1f5;
+    --background: #0b1724;
+    --heading-blue: #00bfff;
+    --orange: #ff9d3d;
+}
+
+/* =========================
+   Algemene instellingen
+   ========================= */
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 1.4rem;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   Titels
+   ========================= */
+
+h2 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    color: var(--navy);
+}
+
+h3 {
+    margin-top: 25px;
+    margin-bottom: 8px;
+    color: var(--heading-blue);
+}
+
+
+/* =========================
+   Links
+   ========================= */
+
+a {
+    color: var(--heading-blue);
+}
+
+a:hover {
+    color: var(--blue);
+}
+
+
+/* =========================
+   Mobiele schermen
+   ========================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 12px;
+        font-size: 1.1rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+    }
+
+}
+
+
+/* Algemene opmaak van de inhoud */
+main {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Algemene opmaak van iedere sectie */
+main section {
+    padding: 30px 8%;
+    box-sizing: border-box;
+}
+
+/* Eerste sectie */
+.contact-intro {
+    background-color: blue;
+	border-radius: 10px;
+}
+
+/* Contactgegevens */
+.contactgegevens {
+    background-color: #eaf0f6;
+}
+
+/* Vragen en opmerkingen */
+.contactvragen {
+    background-color: #f5f7fa;
+}
+
+/* Informatie over de website */
+.over-website {
+    background-color: #eaf0f6;
+}
+
+/* Koppen binnen de secties */
+main section h2,
+main section h3 {
+    margin-top: 0;
+}
+
+/* Alinea's */
+main section p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* Mobiele apparaten */
+@media (max-width: 600px) {
+    main section {
+        padding: 24px 6%;
+    }
+}

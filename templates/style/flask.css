@@ -1,0 +1,28 @@
+.component {
+    margin-bottom: 30px;
+}
+
+.form-component {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input, select, button {
+    padding: 8px;
+    font-size: 15px;
+}
+
+input[type="number"] {
+    width: 120px;
+}
+
+.result {
+    font-weight: bold;
+    color: green;
+}
+
+.error {
+    color: red;
+}

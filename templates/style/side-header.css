@@ -1,0 +1,158 @@
+
+/* =========================
+   Flask sidebar
+   ========================= */
+
+:root {
+    --sidebar-width: 250px;
+    --sidebar-bg: #06182b;
+    --sidebar-border: #163b59;
+    --sidebar-text: #d8e7f0;
+    --sidebar-muted: #91aabd;
+    --sidebar-accent: #00bfff;
+    --sidebar-hover: #0a2742;
+}
+
+.side-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: var(--sidebar-width);
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 16px;
+
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-border);
+
+    color: var(--sidebar-text);
+    font-family: Arial, sans-serif;
+
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar-heading {
+    padding: 0 12px 24px;
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.sidebar-heading h2 {
+    margin: 0;
+    color: var(--sidebar-accent);
+    font-size: 1.7rem;
+}
+
+.sidebar-heading p {
+    margin: 6px 0 0;
+    color: var(--sidebar-muted);
+    font-size: 0.9rem;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-top: 24px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+    border-radius: 8px;
+
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 1rem;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-accent);
+}
+
+.sidebar-link.active {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-accent);
+    border-left: 3px solid var(--sidebar-accent);
+    padding-left: 9px;
+}
+
+.sidebar-icon {
+    width: 24px;
+    text-align: center;
+    font-size: 1.25rem;
+}
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: auto;
+    padding: 18px 12px 0;
+
+    border-top: 1px solid var(--sidebar-border);
+
+    color: var(--sidebar-muted);
+    font-size: 0.85rem;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #36d399;
+}
+
+/* Ruimte voor de vaste sidebar */
+
+body.has-side-header {
+    margin-left: var(--sidebar-width);
+}
+
+/* Mobiele weergave */
+
+@media (max-width: 700px) {
+    :root {
+        --sidebar-width: 190px;
+    }
+
+    .flask-sidebar {
+        padding: 18px 10px;
+    }
+
+    .sidebar-heading {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .sidebar-heading h2 {
+        font-size: 1.4rem;
+    }
+
+    .sidebar-link {
+        gap: 8px;
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+
+    .sidebar-icon {
+        width: 20px;
+    }
+}

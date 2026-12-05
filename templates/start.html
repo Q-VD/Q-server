@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/png" href="templates/imgs/cocktail.png"/>
+
+        <title>Mijn Startpagina</title>
+
+        <link rel="stylesheet" href="templates/style/main.css"/>
+        <link rel="stylesheet" href="templates/style/start.css"/>
+
+        <script src="templates/js/header2.js"></script>
+        <script src="templates/js/side-header.js"></script>
+        <script src="templates/js/start.js" defer></script>
+    </head>
+
+    <body data-title="Mijn Startpagina">
+        <div id="side-header-placeholder"></div>
+        <div id="header-placeholder"></div>
+
+        <main class="personal-start">
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">PERSOONLIJK DASHBOARD</p>
+                    <h1 id="welcome-message">Welkom!</h1>
+                    <p id="current-date">Vandaag</p>
+                </div>
+
+                <div class="welcome-icon">👋</div>
+            </section>
+
+            <section class="overview-grid">
+                <a href="/agenda" class="overview-card">
+                    <div class="card-icon">📅</div>
+                    <h2>Agenda</h2>
+                    <p>Bekijk je afspraken en aankomende evenementen.</p>
+                    <span class="card-link">Bekijk agenda →</span>
+                </a>
+
+                <a href="/takenlijst" class="overview-card">
+                    <div class="card-icon">✅</div>
+                    <h2>Mijn taken</h2>
+                    <p>Bekijk wat je nog moet doen.</p>
+                    <span class="card-link">Bekijk taken →</span>
+                </a>
+
+                <a href="/doelen" class="overview-card">
+                    <div class="card-icon">🎯</div>
+                    <h2>Mijn doelen</h2>
+                    <p>Houd je persoonlijke doelen in het oog.</p>
+                    <span class="card-link">Bekijk doelen →</span>
+                </a>
+
+                <a href="/notitie" class="overview-card">
+                    <div class="card-icon">📝</div>
+                    <h2>Notities</h2>
+                    <p>Bewaar ideeën en belangrijke informatie.</p>
+                    <span class="card-link">Bekijk notities →</span>
+                </a>
+            </section>
+
+            <section class="content-grid">
+                <div class="content-panel">
+                    <div class="panel-heading">
+                        <h2>Vandaag</h2>
+                        <span>📌</span>
+                    </div>
+
+                    <p class="panel-description">
+                        Een kort overzicht van je dag.
+                    </p>
+
+                    <div class="info-row">
+                        <span class="info-icon">📆</span>
+                        <div>
+                            <strong>Datum</strong>
+                            <p id="today-long-date">Laden...</p>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-icon">🕒</span>
+                        <div>
+                            <strong>Tijd</strong>
+                            <p id="current-time">Laden...</p>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-icon">💡</span>
+                        <div>
+                            <strong>Herinnering</strong>
+                            <p>Bekijk je taken en agenda voor vandaag.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-panel">
+                    <div class="panel-heading">
+                        <h2>Snelle notitie</h2>
+                        <span>✏️</span>
+                    </div>
+
+                    <p class="panel-description">
+                        Schrijf tijdelijk iets op dat je niet wilt vergeten.
+                    </p>
+
+                    <textarea
+                        id="quick-note"
+                        placeholder="Wat wil je onthouden?"
+                        rows="5"
+                    ></textarea>
+
+                    <button type="button" id="save-note">
+                        Bewaar notitie
+                    </button>
+
+                    <p id="note-status" class="note-status" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <section class="content-panel bottom-panel">
+                <div class="panel-heading">
+                    <h2>Persoonlijk overzicht</h2>
+                    <span>✨</span>
+                </div>
+
+                <p>
+                    Vanuit deze startpagina kun je naar je agenda, taken,
+                    doelen en notities gaan. Zo heb je je belangrijkste
+                    persoonlijke informatie op één plaats.
+                </p>
+
+                <a href="/Pdash" class="back-link">
+                    ← Terug naar het persoonlijke dashboard
+                </a>
+            </section>
+        </main>
+    </body>
+</html>

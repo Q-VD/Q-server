@@ -1,0 +1,83 @@
+ 
+<!DOCTYPE html>
+<html lang="nl">
+    <!-- WEB2 -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>CV</title>
+
+        <link rel="stylesheet" href="templates/style/main.css"/>
+        <link rel="stylesheet" href="templates/style/dashboard.css"/>
+        <link rel="stylesheet" href="templates/style/cv.css"/>
+
+        <script src="templates/js/header2.js"></script>
+        <script src="templates/js/side-header.js"></script>
+    </head>
+
+    <body data-title="CV">
+        <div id="side-header-placeholder"></div>
+        <div id="header-placeholder"></div>
+
+        <main class="cv-page">
+            <section class="cv-intro">
+                <p class="cv-label">PERSOONLIJK DOCUMENT</p>
+                <h1>Mijn curriculum vitae</h1>
+                <p>
+                    Bekijk mijn cv om meer te weten te komen over mijn
+                    opleiding, technische kennis, vaardigheden en ervaring.
+                </p>
+
+                <div class="cv-actions">
+                    <a
+                        href="/cv-quinten.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cv-button cv-button-primary">
+                        CV openen
+                    </a>
+
+                    <a
+                        href="/cv-quinten.pdf"
+                        download="CV-Quinten-Van-Dommelen.pdf"
+                        class="cv-button cv-button-secondary">
+                        CV downloaden
+                    </a>
+                </div>
+            </section>
+
+            <section class="cv-viewer-section">
+                <div class="cv-viewer-heading">
+                    <div>
+                        <h2>Curriculum vitae</h2>
+                        <p>Quinten Van Dommelen</p>
+                    </div>
+
+                    <span class="cv-file-type">PDF-document</span>
+                </div>
+
+                <div class="cv-viewer">
+                    <object
+                        data="/cv-quinten.pdf"
+                        type="application/pdf"
+                        class="cv-pdf">
+
+                        <div class="cv-fallback">
+                            <h3>Het cv kan hier niet worden weergegeven.</h3>
+                            <p>
+                                Open het document rechtstreeks of download
+                                het om je cv te bekijken.
+                            </p>
+                            <a href="/cv-quinten.pdf"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Open het cv als PDF
+                            </a>
+                        </div>
+                    </object>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

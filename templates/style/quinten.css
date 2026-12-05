@@ -1,0 +1,573 @@
+
+/* =========================================
+   QUINTEN - MODERN TECH PORTFOLIO
+   ========================================= */
+
+.quinten-page {
+    --q-card: #0c2944;
+    --q-card-light: #123b5c;
+    --q-border: rgba(98, 230, 255, .16);
+    --q-muted: #a9bdce;
+    --q-glow: rgba(0, 191, 255, .14);
+
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    font-size: 1rem;
+    overflow: hidden;
+}
+
+.quinten-page *,
+.quinten-page *::before,
+.quinten-page *::after {
+    box-sizing: border-box;
+}
+
+.quinten-page section {
+    position: relative;
+    margin-bottom: 25px;
+    padding: 55px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.quinten-page h1,
+.quinten-page h2,
+.quinten-page h3 {
+    font-family: Arial, sans-serif;
+    line-height: 1.2;
+}
+
+.quinten-page h2 {
+    color: var(--light-blue);
+    font-size: 2.2rem;
+    margin: 0 0 20px;
+}
+
+.quinten-page h3 {
+    color: var(--light-blue);
+    font-size: 1.25rem;
+    margin: 0 0 12px;
+}
+
+.quinten-page p {
+    color: var(--text);
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+
+.q-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--light-blue);
+    font-size: .78rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.q-eyebrow::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: var(--blue);
+}
+
+
+/* =========================================
+   HERO
+   ========================================= */
+
+.q-hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(0,191,255,.17),
+            transparent 40%
+        ),
+        linear-gradient(125deg, #06182b, #0a2742 70%, #102e50);
+    border: 1px solid var(--q-border);
+}
+
+.q-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(98,230,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(98,230,255,.035) 1px, transparent 1px);
+    background-size: 35px 35px;
+    mask-image: linear-gradient(to right, black, transparent);
+    pointer-events: none;
+}
+
+.q-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+}
+
+.quinten-page .q-hero h1 {
+    color: white;
+    font-size: clamp(3.2rem, 8vw, 6rem);
+    line-height: .98;
+    letter-spacing: -4px;
+    margin: 15px 0 28px;
+}
+
+.q-hero h1 span {
+    background: linear-gradient(90deg, #00bfff, #62e6ff, #818cf8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.q-hero p {
+    color: #c5d8e6;
+    font-size: 1.1rem;
+    max-width: 620px;
+    margin-bottom: 30px;
+}
+
+.q-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--blue);
+    color: var(--navy);
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .3s;
+    box-shadow: 0 5px 25px rgba(0,191,255,.15);
+}
+
+.q-button:hover {
+    background: var(--light-blue);
+    color: var(--navy);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,191,255,.3);
+}
+
+
+/* Hero decoratie */
+
+.q-hero-decoration {
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.q-decoration-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(98,230,255,.35);
+    border-radius: 50%;
+    box-shadow:
+        0 0 50px rgba(0,191,255,.12),
+        inset 0 0 50px rgba(0,191,255,.08);
+}
+
+.q-decoration-circle::before,
+.q-decoration-circle::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(98,230,255,.2);
+    border-radius: 50%;
+}
+
+.q-decoration-circle::before {
+    inset: 25px;
+}
+
+.q-decoration-circle::after {
+    inset: 55px;
+}
+
+.q-decoration-text {
+    position: relative;
+    color: var(--blue);
+    font-size: 9rem;
+    font-weight: bold;
+    text-shadow: 0 0 40px rgba(0,191,255,.4);
+}
+
+
+/* =========================================
+   SECTIEKOPPEN
+   ========================================= */
+
+.q-section {
+    background: linear-gradient(145deg, #071c32, #0a2742);
+    border: 1px solid var(--q-border);
+}
+
+.q-section-heading {
+    margin-bottom: 35px;
+}
+
+.q-section-heading > p {
+    max-width: 750px;
+    color: var(--q-muted);
+}
+
+
+/* =========================================
+   OVER MIJ
+   ========================================= */
+
+.q-about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.q-about-text p {
+    color: var(--q-muted);
+    font-size: 1rem;
+}
+
+.q-profile-card {
+    position: relative;
+    background: linear-gradient(145deg, #103653, #0a2742);
+    border: 1px solid var(--q-border);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+.q-profile-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25px;
+    width: 55px;
+    height: 3px;
+    background: var(--blue);
+}
+
+.q-profile-card h3 {
+    margin-bottom: 22px;
+}
+
+.q-profile-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--q-border);
+    font-size: .9rem;
+}
+
+.q-profile-item:last-child {
+    border-bottom: none;
+}
+
+.q-profile-item span {
+    color: var(--q-muted);
+}
+
+.q-profile-item strong {
+    color: white;
+    text-align: right;
+}
+
+
+/* =========================================
+   VAARDIGHEDEN
+   ========================================= */
+
+.q-skills {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(0,191,255,.08), transparent 30%),
+        #071c32;
+}
+
+.q-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.q-card {
+    position: relative;
+    background: linear-gradient(145deg, #103653, #0a2742);
+    border: 1px solid var(--q-border);
+    border-radius: 12px;
+    padding: 28px;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.q-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--light-blue));
+    transition: .3s;
+}
+
+.q-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(0,191,255,.5);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.q-card:hover::after {
+    width: 100%;
+}
+
+.q-card-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,191,255,.12);
+    border: 1px solid rgba(0,191,255,.2);
+    border-radius: 12px;
+    font-size: 1.8rem;
+    margin-bottom: 22px;
+}
+
+.q-card p {
+    color: var(--q-muted);
+    font-size: .93rem;
+}
+
+.q-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.q-tags span {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: rgba(0,191,255,.09);
+    border: 1px solid rgba(0,191,255,.18);
+    color: var(--light-blue);
+    font-size: .76rem;
+}
+
+
+/* =========================================
+   PROJECTEN
+   ========================================= */
+
+.q-projects {
+    background: linear-gradient(145deg, #081e35, #0a2742);
+}
+
+.q-project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.q-project-card {
+    background: #0c2944;
+    border: 1px solid var(--q-border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.q-project-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(0,191,255,.5);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.q-project-visual {
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    background:
+        radial-gradient(circle at center, rgba(0,191,255,.2), transparent 65%),
+        linear-gradient(135deg, #123b5c, #102746);
+    border-bottom: 1px solid var(--q-border);
+    transition: .3s;
+}
+
+.q-project-card:hover .q-project-visual {
+    background:
+        radial-gradient(circle at center, rgba(0,191,255,.3), transparent 70%),
+        linear-gradient(135deg, #164968, #142d50);
+}
+
+.q-project-content {
+    padding: 28px;
+}
+
+.q-project-year {
+    color: var(--orange);
+    font-size: .73rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.q-project-content h3 {
+    font-size: 1.4rem;
+    margin-top: 12px;
+}
+
+.q-project-content p {
+    color: var(--q-muted);
+    font-size: .93rem;
+}
+
+
+/* =========================================
+   INTERESSES
+   ========================================= */
+
+.q-interests {
+    background:
+        radial-gradient(circle at 10% 90%, rgba(0,191,255,.08), transparent 30%),
+        #071c32;
+}
+
+.q-interest-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* =========================================
+   AFSLUITING
+   ========================================= */
+
+.q-footer {
+    text-align: center;
+    padding: 75px 40px !important;
+    background:
+        radial-gradient(ellipse at center, rgba(0,191,255,.17), transparent 65%),
+        linear-gradient(135deg, #0a2742, #06182b);
+    border: 1px solid var(--q-border);
+}
+
+.quinten-page .q-footer h2 {
+    color: white;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 20px;
+}
+
+.q-footer p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--q-muted);
+}
+
+
+/* =========================================
+   ANIMATIES
+   ========================================= */
+
+.q-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.q-reveal.q-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .q-hero-decoration {
+        right: 2%;
+        opacity: .35;
+    }
+
+    .q-about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .q-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .quinten-page section {
+        padding: 30px 22px;
+    }
+
+    .q-hero {
+        min-height: 400px;
+    }
+
+    .quinten-page .q-hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .q-hero-decoration {
+        right: -120px;
+        opacity: .15;
+    }
+
+    .q-card-grid,
+    .q-project-grid,
+    .q-interest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .q-profile-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .q-profile-item strong {
+        text-align: left;
+    }
+
+    .quinten-page h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .q-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .q-card,
+    .q-project-card,
+    .q-button {
+        transition: none;
+    }
+}
