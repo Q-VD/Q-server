@@ -6,6 +6,8 @@
 # COMMANDS:
 # Flask herstarten commando: sudo systemctl restart website
 
+import os
+from flask_wtf.csrf import CSRFProtect
 
 from flask import Flask
 from pathlib import Path
@@ -16,6 +18,12 @@ app = Flask(
     __name__,
     template_folder=str(BASE_DIR / "templates")
 )
+
+app = Flask(__name__, template_folder=str(BASE_DIR / "templates"))
+
+app.secret_key = os.environ.get("FLASK_SECRET_KEY")
+
+csrf = CSRFProtect(app)
 
 # ==========================================
 # ROUTES IMPORTEREN
