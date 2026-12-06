@@ -1,26 +1,93 @@
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}"/>
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}">
 
-        <title>PartyGame - Settings</title>
+        <title>PartyGame - Manage Users</title>
 
         <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/partygame.css') }}">
+
         <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/settings.css') }}">
-        
     </head>
-    <body data-title="PartyGame - Settings" data-page="partygame settings">
+    <body data-title="PartyGame - Manage Users" data-page="partygame manage users">
         <main class="settings-container">
             <header class="settings-header">
-                <h1>Settings</h1>
-                <p>Manage your PartyGame settings and preferences.</p>
+                <h1>Manage Users</h1>
+                <p>Manage PartyGame administrator accounts and permissions.</p>
             </header>
 
-            <section class="settings-content">
-                <!-- Add your settings form or content here -->
+            <section class="users-overview">
+                <div class="users-overview-header">
+                    <h2>Registered Users</h2>
+                    <span class="users-count">
+                        {{ users|length }} users
+                    </span>
+                </div>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <div class="users-table-wrapper">
+
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                                <tr>
+                                    <td>{{ user.id }}</td>
+                                    <td>
+                                        {{ user.voornaam or '' }}
+                                        {{ user.achternaam or '' }}
+                                    </td>
+                                    <td>{{ user.email }}</td>
+                                    <td>
+                                        <span class="role-badge role-{{ user.rol }}">
+                                            {{ user.rol.replace('_', ' ') }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if user.actief %}
+                                            <span class="status-active">
+                                                Active
+                                            </span>
+                                        {% else %}
+                                            <span class="status-inactive">
+                                                Inactive
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {{ user.aangemaakt_op.strftime('%d-%m-%Y') }}
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="6">
+                                        No users found.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </section>
         </main>
     </body>

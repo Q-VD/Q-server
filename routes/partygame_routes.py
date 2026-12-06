@@ -21,7 +21,8 @@ from flask import (
     request,
     session,
     flash,
-    abort
+    abort,
+    current_app
 )
 
 
@@ -351,13 +352,45 @@ def manage_games():
 @partygame_bp.route("/partygame/manage_users")
 @roles_required("superadmin")
 def manage_users():
+    
+    connection = None
+    cursor = None
+    
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+        
+        cursor.execute("""
+            SELECT
+                id,
+                voornaam,
+                achternaam,
+                email,
+                rol,
+                actief, aangemaakt_op
+            From users
+            ORDER BY ID ASC
+        """)
+        
+        users = cursor.fetchall()
 
-    return render_template(
-        "applications/partygame/manage_users.html",
-        username=session.get("username"),
-        role=session.get("role")
-    )
-
+        return render_template(
+            "applications/partygame/manage_users.html",
+            username=session.get("username"),
+            role=session.get("role"),
+            users=users
+        )
+    
+    except mysql.connector.Error:
+        current_app.logger.exception("Database error in PartyGame manage_users")
+        abort(503)
+            
+    finally:
+        if cursor:
+            cursor.close()
+            
+        if connection and connection.is_connected():
+            connection.close()
 
 # ==========================================
 # SETTINGS
