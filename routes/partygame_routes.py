@@ -1,4 +1,6 @@
 
+from dotenv import load_dotenv
+
 from functools import wraps
 import os
 
@@ -32,6 +34,8 @@ ALLOWED_ROLES = (
     "host",
     "content_manager"
 )
+
+load_dotenv()
 
 
 # ==========================================
