@@ -1,0 +1,14 @@
+<!-- PARTY GAME FOOTER -->
+<footer class="partygame-footer">
+
+    <span class="footer-version">
+        PARTYGAME v1.0.0
+    </span>
+
+    {% if session.get('user_id') %}
+        <a href="{{ url_for('partygame.logout') }}" class="footer-logout">
+            Logout
+        </a>
+    {% endif %}
+
+</footer>

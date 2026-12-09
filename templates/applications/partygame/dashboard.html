@@ -1,298 +1,214 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="icon" type="image/png"
-          href="{{ url_for('static', filename='imgs/ME.png') }}">
-
-    <title>PartyGame - Dashboard</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style/partygame/partygame.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style/partygame/dashboard.css') }}">
-
-    <script src="{{ url_for('static', filename='js/partygame/dashboard.js') }}"
-            defer></script>
-</head>
-
-<body class="partygame-page dashboard-page"
-      data-title="PartyGame - Dashboard"
-      data-page="partygame dashboard">
-
-    <main class="dashboard-container">
-
-        <!-- HEADER -->
-        <header class="dashboard-header">
-
-            <div class="welcome-section">
-
-                <span class="eyebrow">PARTYGAME / DASHBOARD</span>
-
-                <h1>
-                    Welcome back,
-                    <span>{{ username|default('Administrator', true) }}</span>!
-                </h1>
-
-                <p>
-                    Manage your games, sessions and players.
-                    Everything starts here.
-                </p>
-
-            </div>
-
-            <div class="account-section">
-
-                <div class="account-info">
-
-                    <span class="account-name">
-                        {{ username|default('Administrator', true) }}
-                    </span>
-
-                    <span class="account-role">
-                        {% if role == 'superadmin' %}
-                            Super Administrator
-                        {% elif role == 'content_manager' %}
-                            Content Manager
-                        {% elif role == 'host' %}
-                            Host
-                        {% else %}
-                            Unknown role
-                        {% endif %}
-                    </span>
-
-                </div>
-
-                <div class="account-avatar">
-                    {{ (username|default('A', true))[0]|upper }}
-                </div>
-
-            </div>
-
-        </header>
-
-
-        <!-- STATISTICS -->
-        <section class="dashboard-stats">
-
-            <article class="stat-card">
-
-                <div class="stat-icon purple">
-                    <span>♟</span>
-                </div>
-
-                <div>
-                    <p>Active Players</p>
-                    <h2>{{ active_players|default(0) }}</h2>
-                </div>
-
-            </article>
-
-            <article class="stat-card">
-
-                <div class="stat-icon cyan">
-                    <span>▣</span>
-                </div>
-
-                <div>
-                    <p>Active Sessions</p>
-                    <h2>{{ active_sessions|default(0) }}</h2>
-                </div>
-
-            </article>
-
-            <article class="stat-card">
-
-                <div class="stat-icon pink">
-                    <span>★</span>
-                </div>
-
-                <div>
-                    <p>Available Games</p>
-                    <h2>{{ available_games|default(0) }}</h2>
-                </div>
-
-            </article>
-
-        </section>
-
-
-        <!-- QUICK ACTIONS -->
-        <section class="dashboard-section">
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="eyebrow">GET STARTED</span>
-                    <h2>Quick Actions</h2>
-                </div>
-
-            </div>
-
-            <div class="action-grid">
-
-                {% if role in ['superadmin', 'host'] %}
-
-                <a href="{{ url_for('partygame.create_session') }}"
-                   class="action-card create-session">
-
-                    <div class="action-icon">＋</div>
-
-                    <div>
-                        <h3>Create Session</h3>
-                        <p>Start a new game and invite players.</p>
-                    </div>
-
-                    <span class="action-arrow">→</span>
-
-                </a>
-
-                {% endif %}
-
-
-                {% if role in ['superadmin', 'content_manager'] %}
-
-                <a href="{{ url_for('partygame.manage_games') }}"
-                   class="action-card">
-
-                    <div class="action-icon">🎮</div>
-
-                    <div>
-                        <h3>Manage Games</h3>
-                        <p>View and manage available mini-games.</p>
-                    </div>
-
-                    <span class="action-arrow">→</span>
-
-                </a>
-
-                {% endif %}
-
-
-                {% if role == 'superadmin' %}
-
-                <a href="{{ url_for('partygame.manage_users') }}"
-                   class="action-card">
-
-                    <div class="action-icon">♟</div>
-
-                    <div>
-                        <h3>Manage Users</h3>
-                        <p>Manage accounts, roles and permissions.</p>
-                    </div>
-
-                    <span class="action-arrow">→</span>
-
-                </a>
-
-
-                <a href="{{ url_for('partygame.settings') }}"
-                   class="action-card">
-
-                    <div class="action-icon">⚙</div>
-
-                    <div>
-                        <h3>Settings</h3>
-                        <p>Configure PartyGame.</p>
-                    </div>
-
-                    <span class="action-arrow">→</span>
-
-                </a>
-
-                {% endif %}
-
-            </div>
-
-        </section>
-
-
-        <!-- ACTIVE SESSIONS -->
-        {% if role in ['superadmin', 'host'] %}
-
-        <section class="dashboard-section">
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="eyebrow">LIVE OVERVIEW</span>
-                    <h2>Active Sessions</h2>
-                </div>
-
-            </div>
-
-            <div class="sessions-container">
-
-                {% for game_session in sessions|default([]) %}
-
-                <article class="session-card">
-
-                    <div class="session-information">
-
-                        <h3>{{ game_session.name }}</h3>
-
-                        <p>
-                            Game code: {{ game_session.game_code }}
-                        </p>
-
-                    </div>
-
-                    <div class="session-players">
-                        {{ game_session.player_count }} players
-                    </div>
-
-                    <a href="{{ url_for(
-                        'partygame.session_detail',
-                        session_id=game_session.id
-                    ) }}"
-                       class="session-button">
-
-                        Open →
-
-                    </a>
-
-                </article>
-
-                {% else %}
-
-                <div class="empty-state">
-
-                    <div class="empty-icon">◈</div>
-
-                    <h3>No active sessions</h3>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='imgs/ME.png') }}">
+
+        <title>PartyGame - Dashboard</title>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/partygame.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/dashboard.css') }}">
+
+        <script src="{{ url_for('static', filename='js/partygame/dashboard.js') }}" defer></script>
+    </head>
+
+    <body class="partygame-page dashboard-page" data-title="PartyGame - Dashboard" data-page="partygame dashboard">
+        <main class="dashboard-container">
+            <!-- HEADER -->
+            <header class="dashboard-header">
+                <div class="welcome-section">
+                    <span class="eyebrow">PARTYGAME / DASHBOARD</span>
+
+                    <h1>
+                        Welcome back,
+                        <span>{{ username|default('Administrator', true) }}</span>!
+                    </h1>
 
                     <p>
-                        There are currently no active game sessions.
-                        Create a new session to get started.
+                        Manage your games, sessions and players.
+                        Everything starts here.
                     </p>
-
                 </div>
 
-                {% endfor %}
+                <div class="account-section">
+                    <div class="account-info">
+                        <span class="account-name">
+                            {{ username|default('Administrator', true) }}
+                        </span>
 
-            </div>
+                        <span class="account-role">
+                            {% if role == 'superadmin' %}
+                                Super Administrator
+                            {% elif role == 'content_manager' %}
+                                Content Manager
+                            {% elif role == 'host' %}
+                                Host
+                            {% else %}
+                                Unknown role
+                            {% endif %}
+                        </span>
+                    </div>
 
-        </section>
+                    <div class="account-avatar">
+                        {{ (username|default('A', true))[0]|upper }}
+                    </div>
+                </div>
+            </header>
 
-        {% endif %}
+            <!-- STATISTICS -->
+            <section class="dashboard-stats">
+                <article class="stat-card">
+                    <div class="stat-icon purple">
+                        <span>♟</span>
+                    </div>
+
+                    <div>
+                        <p>Active Players</p>
+                        <h2>{{ active_players|default(0) }}</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon cyan">
+                        <span>▣</span>
+                    </div>
+
+                    <div>
+                        <p>Active Sessions</p>
+                        <h2>{{ active_sessions|default(0) }}</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon pink">
+                        <span>★</span>
+                    </div>
+
+                    <div>
+                        <p>Available Games</p>
+                        <h2>{{ available_games|default(0) }}</h2>
+                    </div>
+                </article>
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">GET STARTED</span>
+                        <h2>Quick Actions</h2>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    {% if role in ['superadmin', 'host'] %}
+
+                    <a href="{{ url_for('partygame.create_session') }}" class="action-card create-session">
+                        <div class="action-icon">＋</div>
+
+                        <div>
+                            <h3>Create Session</h3>
+                            <p>Start a new game and invite players.</p>
+                        </div>
+
+                        <span class="action-arrow">→</span>
+                    </a>
+                    {% endif %}
+
+                    {% if role in ['superadmin', 'content_manager'] %}
+
+                    <a href="{{ url_for('partygame.manage_games') }}" class="action-card">
+                        <div class="action-icon">🎮</div>
+
+                        <div>
+                            <h3>Manage Games</h3>
+                            <p>View and manage available mini-games.</p>
+                        </div>
+
+                        <span class="action-arrow">→</span>
+                    </a>
+                    {% endif %}
 
 
-        <!-- FOOTER -->
-        <footer class="dashboard-footer">
+                    {% if role == 'superadmin' %}
+                    <a href="{{ url_for('partygame.manage_users') }}" class="action-card">
+                        <div class="action-icon">♟</div>
 
-            <span>PARTYGAME v1.0.0</span>
+                        <div>
+                            <h3>Manage Users</h3>
+                            <p>Manage accounts, roles and permissions.</p>
+                        </div>
 
-            <a href="{{ url_for('partygame.logout') }}">
-                Logout
-            </a>
+                        <span class="action-arrow">→</span>
+                    </a>
 
-        </footer>
 
-    </main>
+                    <a href="{{ url_for('partygame.settings') }}" class="action-card">
+                        <div class="action-icon">⚙</div>
 
-</body>
+                        <div>
+                            <h3>Settings</h3>
+                            <p>Configure PartyGame.</p>
+                        </div>
+
+                        <span class="action-arrow">→</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- ACTIVE SESSIONS -->
+            {% if role in ['superadmin', 'host'] %}
+            <section class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">LIVE OVERVIEW</span>
+                        <h2>Active Sessions</h2>
+                    </div>
+                </div>
+
+                <div class="sessions-container">
+                    {% for game_session in sessions|default([]) %}
+                    <article class="session-card">
+                        <div class="session-information">
+                            <h3>{{ game_session.name }}</h3>
+
+                            <p>
+                                Game code: {{ game_session.game_code }}
+                            </p>
+                        </div>
+
+                        <div class="session-players">
+                            {{ game_session.player_count }} players
+                        </div>
+
+                        <a href="{{ url_for('partygame.session_detail', session_id=game_session.id) }}"class="session-button">
+                            Open →
+                        </a>
+                    </article>
+
+                    {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">◈</div>
+
+                        <h3>No active sessions</h3>
+
+                        <p>
+                            There are currently no active game sessions.
+                            Create a new session to get started.
+                        </p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+            
+            <div id="footer-placeholder"></div>
+
+            <script src="{{ url_for('static', filename='js/partygame/footer.js') }}" defer></script>
+        </main>
+    </body>
 </html>

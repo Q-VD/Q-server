@@ -1,0 +1,376 @@
+
+/* ==========================================
+   PARTY GAME - MANAGE USERS
+========================================== */
+
+.settings-container {
+    width: min(1200px, calc(100% - 40px));
+    margin: 60px auto;
+    color: #f4f7ff;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.settings-header {
+    margin-bottom: 35px;
+}
+
+.settings-header h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ffffff, #8b9cff, #00e5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.settings-header p {
+    margin: 0;
+    color: #9daac7;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   USERS OVERVIEW
+========================================== */
+
+.users-overview {
+    padding: 28px;
+    background: rgba(15, 23, 48, 0.88);
+    border: 1px solid rgba(115, 137, 255, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+}
+
+.users-overview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.users-overview-header h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.35rem;
+}
+
+.users-count {
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    color: #00e5ff;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table thead {
+    background: rgba(105, 125, 255, 0.1);
+}
+
+.users-table th {
+    padding: 16px;
+    color: #9eafff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(125, 145, 255, 0.2);
+}
+
+.users-table td {
+    padding: 17px 16px;
+    color: #dce4f7;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.users-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.users-table tbody tr:hover {
+    background: rgba(105, 125, 255, 0.08);
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   ROLE BADGES
+========================================== */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.role-superadmin {
+    color: #ff9ee8;
+    background: rgba(255, 72, 196, 0.12);
+    border: 1px solid rgba(255, 72, 196, 0.35);
+}
+
+.role-host {
+    color: #76caff;
+    background: rgba(0, 174, 255, 0.12);
+    border: 1px solid rgba(0, 174, 255, 0.35);
+}
+
+.role-content_manager {
+    color: #c3a2ff;
+    background: rgba(155, 95, 255, 0.12);
+    border: 1px solid rgba(155, 95, 255, 0.35);
+}
+
+/* ==========================================
+   ACCOUNT STATUS
+========================================== */
+
+.status-active,
+.status-inactive {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-active {
+    color: #50e6a8;
+}
+
+.status-inactive {
+    color: #ff7777;
+}
+
+.status-active::before,
+.status-inactive::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.status-active::before {
+    background: #50e6a8;
+    box-shadow: 0 0 9px rgba(80, 230, 168, 0.8);
+}
+
+.status-inactive::before {
+    background: #ff7777;
+    box-shadow: 0 0 9px rgba(255, 119, 119, 0.8);
+}
+
+/* ==========================================
+   ALERTS
+========================================== */
+
+.alert {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    color: #50e6a8;
+    background: rgba(80, 230, 168, 0.1);
+    border: 1px solid rgba(80, 230, 168, 0.3);
+}
+
+.alert-error {
+    color: #ff8585;
+    background: rgba(255, 80, 80, 0.1);
+    border: 1px solid rgba(255, 80, 80, 0.3);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+    .settings-container {
+        width: calc(100% - 24px);
+        margin: 30px auto;
+    }
+
+    .users-overview {
+        padding: 18px;
+    }
+
+    .users-overview-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .settings-header h1 {
+        font-size: 2rem;
+    }
+}
+
+
+/* ==========================================
+   CREATE USER
+========================================== */
+
+.create-user-section {
+    margin-bottom: 30px;
+    padding: 25px;
+    background: rgba(15, 23, 48, 0.88);
+    border: 1px solid rgba(115, 137, 255, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.create-user-header {
+    margin-bottom: 25px;
+}
+
+.create-user-header h2 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 1.35rem;
+}
+
+.create-user-header p {
+    margin: 0;
+    color: #9daac7;
+    font-size: 0.9rem;
+}
+
+.create-user-form {
+    width: 100%;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #b8c5e5;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    color: #f4f7ff;
+    background: rgba(5, 12, 30, 0.8);
+    border: 1px solid rgba(115, 137, 255, 0.25);
+    border-radius: 9px;
+    outline: none;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #64718e;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #00cfff;
+    box-shadow: 0 0 0 3px rgba(0, 207, 255, 0.1);
+}
+
+.form-group select option {
+    color: #f4f7ff;
+    background: #101a35;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.create-user-button {
+    padding: 13px 24px;
+    color: #071323;
+    background: linear-gradient(90deg, #00d5ff, #7775ff);
+    border: none;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.create-user-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 207, 255, 0.25);
+}
+
+.create-user-button:active {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    .create-user-button {
+        width: 100%;
+    }
+}

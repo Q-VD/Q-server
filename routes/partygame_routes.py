@@ -344,22 +344,89 @@ def manage_games():
     )
 
 
+
 # ==========================================
 # MANAGE USERS
 # SUPERADMIN ONLY
 # ==========================================
 
-@partygame_bp.route("/partygame/manage_users")
+@partygame_bp.route(
+    "/partygame/manage_users",
+    methods=["GET", "POST"]
+)
 @roles_required("superadmin")
 def manage_users():
-    
+
     connection = None
     cursor = None
-    
+
     try:
         connection = get_db_connection()
         cursor = connection.cursor(dictionary=True)
-        
+
+        # CREATE USER
+        if request.method == "POST":
+
+            voornaam = request.form.get("voornaam", "").strip()
+            achternaam = request.form.get("achternaam", "").strip()
+            email = request.form.get("email", "").strip().lower()
+            password = request.form.get("password", "")
+            password_confirm = request.form.get("password_confirm", "")
+            role = request.form.get("role", "").strip()
+
+            if not all([voornaam, achternaam, email, password, password_confirm, role]):
+                flash("Vul alle velden in.", "error")
+
+            elif "@" not in email or "." not in email.split("@")[-1]:
+                flash("Geef een geldig e-mailadres in.", "error")
+
+            elif len(password) < 12:
+                flash("Het wachtwoord moet minimaal 12 tekens bevatten.", "error")
+
+            elif password != password_confirm:
+                flash("De wachtwoorden komen niet overeen.", "error")
+
+            elif role not in ALLOWED_ROLES:
+                flash("Ongeldige gebruikersrol.", "error")
+
+            else:
+                password_hash = password_hasher.hash(password)
+
+                try:
+                    cursor.execute(
+                        """
+                        INSERT INTO users
+                            (voornaam, achternaam, email, wachtwoord, rol, actief)
+                        VALUES
+                            (%s, %s, %s, %s, %s, 1)
+                        """,
+                        (
+                            voornaam,
+                            achternaam,
+                            email,
+                            password_hash,
+                            role
+                        )
+                    )
+
+                    connection.commit()
+
+                    flash(
+                        f"Account voor {voornaam} {achternaam} succesvol aangemaakt.",
+                        "success"
+                    )
+
+                    return redirect(url_for("partygame.manage_users"))
+
+                except mysql.connector.IntegrityError as error:
+                    connection.rollback()
+
+                    if error.errno == 1062:
+                        flash("Dit e-mailadres is al in gebruik.", "error")
+                    else:
+                        raise
+
+        # READ USERS
         cursor.execute("""
             SELECT
                 id,
@@ -367,11 +434,12 @@ def manage_users():
                 achternaam,
                 email,
                 rol,
-                actief, aangemaakt_op
-            From users
-            ORDER BY ID ASC
+                actief,
+                aangemaakt_op
+            FROM users
+            ORDER BY id ASC
         """)
-        
+
         users = cursor.fetchall()
 
         return render_template(
@@ -380,17 +448,20 @@ def manage_users():
             role=session.get("role"),
             users=users
         )
-    
+
     except mysql.connector.Error:
-        current_app.logger.exception("Database error in PartyGame manage_users")
+        current_app.logger.exception(
+            "Database error in PartyGame manage_users"
+        )
         abort(503)
-            
+
     finally:
         if cursor:
             cursor.close()
-            
+
         if connection and connection.is_connected():
             connection.close()
+
 
 # ==========================================
 # SETTINGS

@@ -11,7 +11,7 @@
 
         <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/partygame.css') }}">
 
-        <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/settings.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style/partygame/manage_users.css') }}">
     </head>
     <body data-title="PartyGame - Manage Users" data-page="partygame manage users">
         <main class="settings-container">
@@ -36,6 +36,107 @@
                         {% endfor %}
                     {% endif %}
                 {% endwith %}
+
+                <!-- CREATE USER -->
+                <section class="create-user-section">
+
+                    <div class="create-user-header">
+                        <div>
+                            <h2>Create User</h2>
+                            <p>Create a new PartyGame administrator account.</p>
+                        </div>
+                    </div>
+
+                    <form method="POST"
+                        action="{{ url_for('partygame.manage_users') }}"
+                        class="create-user-form">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="voornaam">First name</label>
+                                <input
+                                    type="text"
+                                    id="voornaam"
+                                    name="voornaam"
+                                    placeholder="First name"
+                                    maxlength="100"
+                                    autocomplete="given-name"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="achternaam">Last name</label>
+                                <input
+                                    type="text"
+                                    id="achternaam"
+                                    name="achternaam"
+                                    placeholder="Last name"
+                                    maxlength="100"
+                                    autocomplete="family-name"
+                                    required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="email">Email address</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="user@example.com"
+                                    maxlength="250"
+                                    autocomplete="email"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Minimum 12 characters"
+                                    minlength="12"
+                                    autocomplete="new-password"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password_confirm">Confirm password</label>
+                                <input
+                                    type="password"
+                                    id="password_confirm"
+                                    name="password_confirm"
+                                    placeholder="Repeat password"
+                                    minlength="12"
+                                    autocomplete="new-password"
+                                    required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="role">User role</label>
+                                <select id="role" name="role" required>
+                                    <option value="" disabled selected>Select a role</option>
+                                    <option value="superadmin">Superadmin</option>
+                                    <option value="host">Host</option>
+                                    <option value="content_manager">Content Manager</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="create-user-button">
+                                Create Account
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
                 <div class="users-table-wrapper">
 
                     <table class="users-table">
@@ -89,6 +190,8 @@
                     </table>
                 </div>
             </section>
+
+            {% include "applications/partygame/includes/footer.html" %}
         </main>
     </body>
 </html>
