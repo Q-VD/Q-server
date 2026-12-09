@@ -21,4 +21,5 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(error => {
             console.error("Footer loading error:", error);
         });
+
 });

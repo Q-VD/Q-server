@@ -477,3 +477,11 @@ def settings():
         username=session.get("username"),
         role=session.get("role")
     )
+
+# ==========================================
+# Routes files
+# ==========================================
+
+@partygame_bp.route("/partygame/footer")
+def footer():
+    return render_template("applications/partygame/includes/footer.html")
